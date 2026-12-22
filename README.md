@@ -120,6 +120,7 @@ shop IN CNAME missing.example.com.
 ```console
 $ PYTHONPATH=src python3 -m zonelint examples/broken.zone
 ```
+
 ```
   HIGH line 6    cname-at-apex  example.com.
        the zone apex is a CNAME, which breaks the SOA and NS records
