@@ -5,6 +5,7 @@ reports the mistakes that make a zone fail to load, resolve wrongly, or lose
 mail, before the file reaches a nameserver.
 
 Standard library only, no network access, no dependency on `dnspython`.
+
 ## What it parses
 
 RFC 1035 master-file syntax as it is actually written:
@@ -17,6 +18,7 @@ RFC 1035 master-file syntax as it is actually written:
   in either order, or omitted.
 - Parenthesised multi-line rdata, with comments stripped and quoted strings
   kept intact (including semicolons inside quotes).
+
 ## Checks
 
 | Check | Severity | What it catches |
@@ -59,6 +61,7 @@ RFC 1035 master-file syntax as it is actually written:
 | `caa-unknown-tag` | low | CAA tag outside `issue`, `issuewild`, `iodef`. |
 | `ds-without-dnskey` | high | DS published but no DNSKEY, so the delegation is broken. |
 | `dnskey-without-ds` | low | DNSKEY with no DS, so the chain to the parent is missing. |
+
 ## Install
 
 ```console
@@ -93,6 +96,7 @@ Options:
 
 Exit codes: `0` clean or below threshold, `1` a finding at or above the
 threshold, `2` unreadable file or no origin.
+
 ## Example
 
 `examples/broken.zone`:
@@ -174,6 +178,7 @@ $ PYTHONPATH=src python3 -m zonelint examples/broken.zone --format json
 $ pip install .
 $ zonelint zones/*.zone --fail-on high
 ```
+
 ## What it does not do
 
 - It does not resolve queries. `dangling-target` and `missing-glue` only see
