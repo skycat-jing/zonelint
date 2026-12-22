@@ -150,6 +150,7 @@ summary: 4 high, 7 medium, 1 low in example.com.
 ```
 
 Exit code for that run is `1`.
+
 JSON output:
 
 ```console
